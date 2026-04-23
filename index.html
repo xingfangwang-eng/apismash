@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Smash - Fast Free Instant API Testing Tool Online</title>
+    <meta name="description" content="Test your API endpoints in seconds with API Smash. No registration required. Convert requests to cURL instantly. The simplest API testing tool for developers.">
+    <meta name="keywords" content="API testing, API tool, cURL converter, free API tester, developer tools">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="API Smash Team">
+    <!-- GEO 增强 -->
+    <meta name="geo.region" content="US-CA">
+    <meta name="geo.placename" content="San Francisco">
+    <meta name="geo.position" content="37.774929;-122.419418">
+    <meta name="ICBM" content="37.774929, -122.419418">
+    <meta name="geo.region" content="US-NY">
+    <meta name="geo.placename" content="New York">
+    <meta name="geo.position" content="40.712776;-74.005974">
+    <meta name="ICBM" content="40.712776, -74.005974">
+    <meta name="geo.region" content="GB-LND">
+    <meta name="geo.placename" content="London">
+    <meta name="geo.position" content="51.507351;-0.127758">
+    <meta name="ICBM" content="51.507351, -0.127758">
+    <meta name="geo.region" content="IN-KA">
+    <meta name="geo.placename" content="Bangalore">
+    <meta name="geo.position" content="12.971599;77.594566">
+    <meta name="ICBM" content="12.971599, 77.594566">
+    <meta name="geo.region" content="CN-BJ">
+    <meta name="geo.placename" content="Beijing">
+    <meta name="geo.position" content="39.904200;116.407396">
+    <meta name="ICBM" content="39.904200, 116.407396">
+    <!-- 样式 -->
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 10px; background-color: #ffffff; color: #000000; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 10px; }
+        header { background-color: #000000; color: #ffffff; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        h1 { margin: 0; font-size: 24px; }
+        h2 { margin: 5px 0 0 0; font-size: 16px; font-weight: normal; opacity: 0.9; }
+        h3 { color: #000000; margin-bottom: 15px; }
+        main { background-color: #ffffff; padding: 20px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .input-section { margin-bottom: 20px; padding: 15px; background-color: #f5f5f5; border-radius: 5px; }
+        .request-config { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; align-items: center; }
+        select { padding: 8px; border: 1px solid #000000; border-radius: 4px; flex: 0 0 auto; }
+        input[type="text"] { padding: 8px; border: 1px solid #000000; border-radius: 4px; flex: 1; min-width: 200px; }
+        button { padding: 8px 16px; background-color: #000000; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; flex: 0 0 auto; }
+        button:hover { background-color: #333333; }
+        .body-section { margin-top: 15px; }
+        textarea { padding: 10px; border: 1px solid #000000; border-radius: 4px; width: 100%; box-sizing: border-box; font-family: monospace; }
+        .result-section { margin-bottom: 20px; padding: 15px; background-color: #f5f5f5; border-radius: 5px; }
+        #status-info { margin-bottom: 10px; font-weight: bold; }
+        pre { background-color: #f0f0f0; padding: 15px; border-radius: 4px; overflow-x: auto; font-family: monospace; white-space: pre-wrap; border: 1px solid #000000; }
+        .monetization-section { margin-bottom: 20px; }
+        .banner { background-color: #f5f5f5; padding: 15px; border-radius: 5px; text-align: center; font-weight: bold; border: 1px solid #000000; }
+        .banner a { color: #000000; text-decoration: none; font-weight: bold; }
+        .banner a:hover { text-decoration: underline; }
+        .warning-box { background-color: #000000; color: #ffffff; padding: 10px; border-radius: 4px; margin-bottom: 15px; font-weight: bold; }
+        .pay-button { background-color: #000000; color: #ffffff; padding: 5px 10px; border-radius: 4px; text-decoration: none; margin-left: 10px; border: 1px solid #ffffff; }
+        .pay-button:hover { background-color: #333333; text-decoration: none; }
+        .why-section { margin-top: 30px; padding: 20px; background-color: #f5f5f5; border-radius: 5px; border: 1px solid #000000; }
+        .why-section ul { list-style-type: none; padding: 0; }
+        .why-section li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .why-section li:before { content: "✓"; position: absolute; left: 0; color: #000000; font-weight: bold; }
+         .footer-content { max-width: 1200px; margin: 0 auto; }
+        .site-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
+        .site-item { font-size: 0.9rem; color: #666; }
+        .site-item a { color: #666; text-decoration: none; }
+        .site-item a:hover { text-decoration: underline; }
+        .footer-info { font-size: 0.9rem; color: #666; margin-top: 15px; }
+        .footer-info a { color: #666; text-decoration: none; }
+        .footer-info a:hover { text-decoration: underline; }
+        @media (max-width: 768px) {
+            .container { padding: 5px; }
+            body { padding: 5px; }
+            header { padding: 15px; }
+            main { padding: 15px; }
+            .request-config { flex-direction: column; align-items: stretch; }
+            select { width: 100%; margin-right: 0; }
+            input[type="text"] { width: 100%; min-width: unset; margin-right: 0; }
+            button { width: 100%; }
+            .input-section, .result-section, .why-section { padding: 10px; }
+            textarea { rows: 6; }
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 20px; }
+            h2 { font-size: 14px; }
+            .banner p { font-size: 14px; }
+        }
+    </style>
+    <!-- JSON-LD 结构化数据 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "API Smash",
+        "description": "Test your API endpoints in seconds with API Smash. No registration required. Convert requests to cURL instantly. The simplest API testing tool for developers.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "offerType": "https://schema.org/OwnershipTransfer"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "API Smash Team"
+        },
+        "url": "#",
+        "image": "#",
+        "softwareVersion": "1.0"
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>API Smash</h1>
+            <h2>Fast Free Instant API Testing Tool</h2>
+        </header>
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="request-config">
+                    <select id="http-method">
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="DELETE">DELETE</option>
+                    </select>
+                    <input type="text" id="api-url" placeholder="Enter API URL (e.g., https://api.example.com/endpoint)">
+                    <button id="send-request">Send Request</button>
+                </div>
+                <div class="body-section" id="api-body-container">
+                    <textarea id="api-body" placeholder="Enter JSON body (e.g., {\"key\": \"value\")" rows="8"></textarea>
+                </div>
+            </section>
+            
+            <!-- Result Section -->
+            <section class="result-section">
+                <div id="limit-warning" class="warning-box" style="display: none;">
+                    <p>Daily limit reached. Get lifetime unlimited access for just $9.99. <a href="https://paypal.me/wangxf2005/9.99" target="_blank" class="pay-button">Pay Now</a></p>
+                </div>
+                <div id="status-info">Status: Ready | Time: 0ms</div>
+                <pre id="response-output">Response will appear here</pre>
+                <button id="copy-curl">Copy as cURL</button>
+            </section>
+            
+            <!-- Monetization Section -->
+            <section class="monetization-section">
+                <div class="banner">
+                    <p>🔒 Daily Free Limit: 100 requests | <a href="https://paypal.me/wangxf2005/9.99" target="_blank">Upgrade for unlimited access</a></p>
+                </div>
+            </section>
+            
+            <!-- Why API Smash Section -->
+            <section class="why-section">
+                <h3>Why API Smash?</h3>
+                <ul>
+                    <li><strong>Instant Execution:</strong> Test your API endpoints in seconds without any delay</li>
+                    <li><strong>No Login Privacy:</strong> No registration required, your API calls remain private</li>
+                    <li><strong>cURL Ready:</strong> Convert requests to cURL instantly for easy sharing and debugging</li>
+                </ul>
+            </section>
+        </main>
+        <footer>
+        <div class="footer-content">
+            <div class="site-list">
+                <div class="site-item"><a href="https://agents.wangdadi.xyz" target="_blank">Agents</a></div>
+                <div class="site-item"><a href="http://artemisreentry.wangdadi.xyz/" target="_blank">Artemis Reentry</a></div>
+                <div class="site-item"><a href="https://boothell.wangdadi.xyz" target="_blank">Boot Hell</a></div>
+                <div class="site-item"><a href="https://cleancsvai.wangdadi.xyz" target="_blank">Clean CSV AI</a></div>
+                <div class="site-item"><a href="http://coachellaviral.wangdadi.xyz/" target="_blank">Coachella Viral</a></div>
+            </div>
+            <div class="footer-info">
+                <p>Support: <a href="mailto:457239850@qq.com">457239850@qq.com</a> | <a href="https://www.wangdadi.xyz/" target="_blank">home</a></p>
+            </div>
+        </div>
+    </footer>
+    </div>
+    <script>
+        // Show/hide JSON body based on HTTP method
+        document.getElementById('http-method').addEventListener('change', function() {
+            const bodyContainer = document.getElementById('api-body-container');
+            if (this.value === 'GET') {
+                bodyContainer.style.display = 'none';
+            } else {
+                bodyContainer.style.display = 'block';
+            }
+        });
+        
+        // Initialize - hide body for GET method
+        document.getElementById('api-body-container').style.display = 'none';
+        
+        // Helper function to get today's date in YYYY-MM-DD format
+        function getToday() {
+            const now = new Date();
+            return now.toISOString().split('T')[0];
+        }
+        
+        // Check frequency limit
+        function checkFrequencyLimit() {
+            const today = getToday();
+            const testCount = parseInt(localStorage.getItem('test_count') || '0');
+            const lastTestDate = localStorage.getItem('last_test_date');
+            const limitWarning = document.getElementById('limit-warning');
+            
+            if (lastTestDate === today && testCount >= 5) {
+                limitWarning.style.display = 'block';
+                return false;
+            } else {
+                limitWarning.style.display = 'none';
+                return true;
+            }
+        }
+        
+        // Update test count
+        function updateTestCount() {
+            const today = getToday();
+            const lastTestDate = localStorage.getItem('last_test_date');
+            
+            if (lastTestDate !== today) {
+                localStorage.setItem('test_count', '1');
+                localStorage.setItem('last_test_date', today);
+            } else {
+                const currentCount = parseInt(localStorage.getItem('test_count') || '0');
+                localStorage.setItem('test_count', (currentCount + 1).toString());
+            }
+        }
+        
+        // Generate cURL command
+        function generateCurlCommand() {
+            const method = document.getElementById('http-method').value;
+            const url = document.getElementById('api-url').value;
+            const body = document.getElementById('api-body').value;
+            
+            let curlCommand = `curl -X ${method} "${url}"`;
+            if (method !== 'GET' && body) {
+                curlCommand += ` -H "Content-Type: application/json" -d '${body}'`;
+            }
+            return curlCommand;
+        }
+        
+        // Send request functionality
+        document.getElementById('send-request').addEventListener('click', async function() {
+            // Check frequency limit
+            if (!checkFrequencyLimit()) {
+                return;
+            }
+            
+            const method = document.getElementById('http-method').value;
+            const url = document.getElementById('api-url').value;
+            const body = document.getElementById('api-body').value;
+            
+            if (!url) {
+                alert('Please enter an API URL');
+                return;
+            }
+            
+            const statusInfo = document.getElementById('status-info');
+            const responseOutput = document.getElementById('response-output');
+            
+            // Set loading state
+            statusInfo.textContent = 'Status: Loading... | Time: 0ms';
+            responseOutput.textContent = 'Loading...';
+            
+            const startTime = performance.now();
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+                
+                if (method !== 'GET' && body) {
+                    options.body = body;
+                }
+                
+                const response = await fetch(url, options);
+                const endTime = performance.now();
+                const responseTime = Math.round(endTime - startTime);
+                
+                let data;
+                try {
+                    data = await response.json();
+                } catch (e) {
+                    data = { error: 'Invalid JSON response' };
+                }
+                
+                statusInfo.textContent = `Status: ${response.status} ${response.statusText} | Time: ${responseTime}ms`;
+                responseOutput.textContent = JSON.stringify(data, null, 2);
+                
+                // Update test count
+                updateTestCount();
+                
+            } catch (error) {
+                const endTime = performance.now();
+                const responseTime = Math.round(endTime - startTime);
+                
+                statusInfo.textContent = `Status: Error | Time: ${responseTime}ms`;
+                responseOutput.textContent = JSON.stringify({ error: error.message }, null, 2);
+            }
+        });
+        
+        // Copy as cURL functionality
+        document.getElementById('copy-curl').addEventListener('click', function() {
+            const curlCommand = generateCurlCommand();
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(curlCommand).then(function() {
+                alert('cURL command copied to clipboard!');
+            }).catch(function(err) {
+                alert('Failed to copy: ' + err);
+            });
+        });
+    </script>
+</body>
+</html>
