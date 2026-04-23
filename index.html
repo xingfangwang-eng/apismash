@@ -162,6 +162,21 @@
                     <li><strong>cURL Ready:</strong> Convert requests to cURL instantly for easy sharing and debugging</li>
                 </ul>
             </section>
+            
+            <!-- Figma to React Section -->
+            <section class="input-section">
+                <h3>Figma to React Converter</h3>
+                <div class="request-config">
+                    <button id="rip-to-react">Rip to React</button>
+                </div>
+                <div class="body-section">
+                    <textarea id="figma-json" placeholder="Paste Figma JSON here" rows="8"></textarea>
+                </div>
+                <div class="body-section">
+                    <h4>React Component Output:</h4>
+                    <pre id="react-output">React component will appear here</pre>
+                </div>
+            </section>
         </main>
         <footer>
         <div class="footer-content">
@@ -314,6 +329,46 @@
             }).catch(function(err) {
                 alert('Failed to copy: ' + err);
             });
+        });
+        
+        // Figma to React Converter
+        function parseFigma(node) {
+            if (node.type === 'TEXT') {
+                return `<span style={{ width: ${node.absoluteBoundingBox?.width || 0}, height: ${node.absoluteBoundingBox?.height || 0} }}>${node.characters || ''}</span>`;
+            } else if (['FRAME', 'INSTANCE', 'COMPONENT'].includes(node.type)) {
+                const children = node.children ? node.children.map(child => parseFigma(child)).join('') : '';
+                return `<div style={{ width: ${node.absoluteBoundingBox?.width || 0}, height: ${node.absoluteBoundingBox?.height || 0} }}>${children}</div>`;
+            } else {
+                // Handle other node types by recursively processing children
+                const children = node.children ? node.children.map(child => parseFigma(child)).join('') : '';
+                return children;
+            }
+        }
+        
+        function generateReactComponent(figmaJson) {
+            const parsedContent = parseFigma(figmaJson);
+            return `const MyComponent = () => {
+  return (
+    <div>
+      ${parsedContent}
+    </div>
+  );
+};
+
+export default MyComponent;`;
+        }
+        
+        document.getElementById('rip-to-react').addEventListener('click', function() {
+            const figmaJsonInput = document.getElementById('figma-json').value;
+            const reactOutput = document.getElementById('react-output');
+            
+            try {
+                const figmaJson = JSON.parse(figmaJsonInput);
+                const reactComponent = generateReactComponent(figmaJson);
+                reactOutput.textContent = reactComponent;
+            } catch (error) {
+                reactOutput.textContent = 'Invalid JSON';
+            }
         });
     </script>
 </body>
